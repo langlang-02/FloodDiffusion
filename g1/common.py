@@ -7,14 +7,16 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 MOMASK = Path(os.environ.get('MOMASK_ROOT', ROOT.parent / 'momask-codes')).resolve()
-if not (MOMASK / 'evaluation/g1_metrics.py').is_file():
-    raise FileNotFoundError(f'MoMask G1 evaluator missing: {MOMASK}')
-sys.path.append(str(MOMASK))
-sys.path.append(str(MOMASK / 'dataset/bones-seed_prepare'))
+if (MOMASK / 'evaluation/g1_metrics.py').is_file():
+    sys.path.extend([str(MOMASK), str(MOMASK / 'dataset/bones-seed_prepare')])
+    from evaluation.g1_metrics import G1Kinematics, JOINT_NAMES, ENDPOINT_NAMES, metric_values, reduce_values
+else:
+    sys.path.append(str(ROOT / 'g1/standalone'))
+    from g1_metrics import G1Kinematics, JOINT_NAMES, ENDPOINT_NAMES, metric_values, reduce_values
 from g1_io import (G1_FEATURE_DIM, G1_FEATURE_COLUMNS, csv_values_to_model_features,
                    read_g1_csv, resample_features, rotation_6d_to_matrix,
                    rotation_matrix_to_6d, extract_root_yaw, yaw_to_matrix)
-from evaluation.g1_metrics import G1Kinematics, JOINT_NAMES, ENDPOINT_NAMES, metric_values, reduce_values
+
 
 
 def sha256(path):

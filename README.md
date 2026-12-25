@@ -373,3 +373,7 @@ The preprocessed datasets we provide contain **extracted motion features (263-di
 For BONES-SEED G1 reconstruction with the causal 1D VAE, TextOp geometry
 losses, terrain-aware foot-contact supervision, 500-epoch training and MoMask
 MPJPE evaluation, see [README_G1.md](README_G1.md).
+
+## G1 training
+
+See [A0 reproduction instructions](REPRODUCE_A0.md). Training data includes Motion Data by [Bones Studio](https://bones.studio/). Use of the underlying dataset is subject to the BONES Motion Capture Dataset License Agreement.
